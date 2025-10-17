@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avocado Price Predictor</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #E8F5E9; /* Light Green background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        /* Typography */
+        .subtitle {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .main-title {
+            color: #2E7D32; /* Dark Green */
+            font-size: 2.5em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Form Card */
+        .form-container {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* Grid Layout for Inputs */
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; 
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        /* Grouping fields into two columns where needed */
+        .input-group-2col {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .input-group-3col {
+            grid-column: span 3;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Individual Input Styling */
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #CFD8DC; /* Light grey border */
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            color: #607D8B;
+            -webkit-appearance: none; 
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: #4CAF50; /* Green focus highlight */
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        /* Predict Button */
+        button[type="submit"] {
+            grid-column: 1 / -1; /* Spans across all columns */
+            background-color: #2E7D32; /* Darker Green */
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        button[type="submit"]:hover {
+            background-color: #1B5E20; /* Even darker green on hover */
+        }
+        
+        /* Footer Link and Author Credit */
+        .footer-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .footer-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+        .author-credit {
+            color: #607D8B;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* Labels - Hide actual labels for the placeholder style */
+        label {
+            display: none; 
+        }
+
+        /* Specific Grid Overrides */
+        .grid-span-2 {
+            grid-column: span 2;
+        }
+        .grid-span-3 {
+            grid-column: span 3;
+        }
+    </style>
+</head>
+<body>
+    <p>Avocado</p>
+    <h1 class="main-title">Avocado Price Prediction</h1>
+    <p class="subtitle">Predict average avocado price using Machine Learning</p>
+
+    <div class="form-container">
+        <form action="/predict" method="POST">
+            
+            <div class="input-group-2col">
+                <div>
+                    <label for="total_volume">Total Volume</label>
+                    <input type="number" step="any" name="total_volume" id="total_volume" placeholder="Total Volume" required>
+                </div>
+                <div>
+                    <label for="total_bags">Total Bags</label>
+                    <input type="number" step="any" name="total_bags" id="total_bags" placeholder="Total Bags" required>
+                </div>
+            </div>
+
+            <div class="input-group-3col">
+                <div>
+                    <label for="4046">Small Avocados (4046)</label>
+                    <input type="number" step="any" name="4046" id="4046" placeholder="Small Avocados (4046)" required>
+                </div>
+                <div>
+                    <label for="4225">Medium Avocados (4225)</label>
+                    <input type="number" step="any" name="4225" id="4225" placeholder="Medium Avocados (4225)" required>
+                </div>
+                <div>
+                    <label for="4770">Large Avocados (4770)</label>
+                    <input type="number" step="any" name="4770" id="4770" placeholder="Large Avocados (4770)" required>
+                </div>
+            </div>
+
+            <div class="input-group-3col">
+                <div>
+                    <label for="small_bags">Small Bags</label>
+                    <input type="number" step="any" name="small_bags" id="small_bags" placeholder="Small Bags" required>
+                </div>
+                <div>
+                    <label for="large_bags">Large Bags</label>
+                    <input type="number" step="any" name="large_bags" id="large_bags" placeholder="Large Bags" required>
+                </div>
+                <div>
+                    <label for="xlarge_bags">XLarge Bags</label>
+                    <input type="number" step="any" name="xlarge_bags" id="xlarge_bags" placeholder="XLarge Bags" required>
+                </div>
+            </div>
+            
+            <div class="input-group-3col">
+                <div>
+                    <label for="year">Year</label>
+                    <select name="year" id="year" required>
+                        <option value="" disabled selected>Year (e.g., 2018)</option>
+                        <option value="2015">2015</option>
+                        <option value="2016">2016</option>
+                        <option value="2017">2017</option>
+                        <option value="2018">2018</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="region">Region Code</label>
+                    <select name="region" id="region" required>
+                        <option value="" disabled selected>Region Code</option>
+                        <option value="0">Region A (0)</option>
+                        <option value="1">Region B (1)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="type">Avocado Type</label>
+                    <select name="type" id="type" required>
+                        <option value="" disabled selected>Type</option>
+                        <option value="0">Conventional (0)</option>
+                        <option value="1">Organic (1)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">Predict Price</button>
+        </form>
+    </div>
+
+    <div class="footer-link">
+        <a href="/about">About This Project</a>
+        <p class="author-credit">Developed by **Sanket Kshirsagar**</p>
+    </div>
+</body>
+</html>
